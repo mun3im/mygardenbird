@@ -6,33 +6,33 @@ Pretrained-CNN and from-scratch-CNN benchmarks for the MyGardenBird v2.0
 
 | Summary | Dataset | Species | Models | Experiments |
 |---|---|---|---|---|
-| [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, MynaNet v1 | 4/4 (seed 42 only — full 3-seed × 3-augmentation sweep in progress) |
+| [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, MynaNet v1 | 36/36 (full 3-seed × 3-augmentation sweep complete) |
 
 ## Accuracy vs. Model Size
 
 Measured params (not literature/architecture tables) vs. test accuracy,
-single seed (42), Mixup α=0.2:
+mean ± std over 3 seeds, best augmentation (Mixup α=0.2) per model:
 
-![Accuracy vs params (v2.0)](accuracy_vs_params_v2.pdf)
+![Accuracy vs params (v2.0)](accuracy_vs_params_full_sweep.svg)
 
-| Model | Params | Test Acc |
+| Model | Params | Test Acc (Mixup α=0.2) |
 |---|---:|---:|
-| EfficientNet-B0 | 4.38M | **92.15%** |
-| MynaNet v1 (INT8) | 0.33M | 90.76% |
-| ResNet-50 | 24.12M | 89.38% |
-| MobileNetV3-Small | 1.24M | 88.80% |
+| EfficientNet-B0 | 4.38M | **91.72% ± 0.29%** |
+| MynaNet v1 (INT8) | 0.33M | 91.19% ± 1.20% |
+| ResNet-50 | 24.12M | 90.72% ± 0.89% |
+| MobileNetV3-Small | 1.24M | 88.53% ± 0.76% |
 
 MynaNet v1 — a from-scratch depthwise-separable CNN sized for Cortex-M7
-deployment — gets within 1.4 pp of EfficientNet-B0 at 13× fewer params than
+deployment — gets within 0.53 pp of EfficientNet-B0 at 13× fewer params than
 MobileNetV3-Small and 73× fewer than ResNet-50, the best accuracy-per-param
-trade-off of the four. Full details and per-class breakdowns in
-[`v2_16khz_15species.md`](v2_16khz_15species.md).
+trade-off of the four. Full per-augmentation breakdown and per-class
+details in [`v2_16khz_15species.md`](v2_16khz_15species.md).
 
 ## Regenerating the Plot
 
 ```bash
 cd benchmark_summaries
-python3 accuracy_vs_params_v2_figure.py
+python3 accuracy_vs_params_full_sweep_figure.py
 ```
 
 ## Regenerating the Underlying Data

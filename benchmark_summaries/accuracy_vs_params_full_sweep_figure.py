@@ -148,6 +148,7 @@ def main():
     fig.tight_layout()
     fig.savefig("accuracy_vs_params_full_sweep.pdf")
     fig.savefig("accuracy_vs_params_full_sweep.png", dpi=150)
+    fig.savefig("accuracy_vs_params_full_sweep.svg")
     fig.savefig("../figures/accuracy_vs_params_full_sweep.pdf")
     print(f"Plotted {n_runs} completed runs.")
 

@@ -7,25 +7,30 @@ Benchmarks on the current dataset release
 438–600 (not uniform — 11/15 classes reach 600; 4 fall short for lack of
 further non-ND regional recordings).
 
-Single seed (42) per model so far — mel spectrogram features, Mixup
-α=0.2, 866 test clips. Full 3-seed × 3-augmentation sweep in progress.
+Full 3-seed (42, 100, 786) × 3-augmentation sweep, mel spectrogram
+features, 866 test clips — 36/36 runs complete.
 
 ## Results
 
-| Model | Params | Test Accuracy | Macro F1 | Notes |
-|---|---:|---:|---:|---|
-| MynaNet v1 (INT8 TFLite) | 328.8K | **90.76%** | 0.9061 | 434.8 KB on-device model; FP32 was 90.53% (INT8 quantization *improved* accuracy by +0.23 pp) |
-| EfficientNet-B0 | 4.38M | **92.15%** (best) | 0.9197 | ImageNet-pretrained, fine-tuned |
-| ResNet-50 | 24.12M | 89.38% | 0.8934 | ImageNet-pretrained, fine-tuned |
-| MobileNetV3-Small | 1.24M | 88.80% | 0.8853 | ImageNet-pretrained, fine-tuned |
+Mean ± std test accuracy over 3 seeds:
 
-![Accuracy vs params](accuracy_vs_params_v2.pdf)
+| Model | Params | No Aug | SpecAugment | Mixup α=0.2 (best) |
+|---|---:|---:|---:|---:|
+| EfficientNet-B0 | 4.38M | 90.38% ± 0.43% | 90.92% ± 0.42% | **91.72% ± 0.29%** |
+| MynaNet v1 (INT8 TFLite) | 328.8K | 89.49% ± 1.00% | 90.45% ± 0.92% | **91.19% ± 1.20%** |
+| ResNet-50 | 24.12M | 86.57% ± 0.76% | 87.30% ± 2.01% | **90.72% ± 0.89%** |
+| MobileNetV3-Small | 1.24M | 85.18% ± 0.80% | 87.99% ± 0.62% | **88.53% ± 0.76%** |
 
-- **EfficientNet-B0** is the strongest of the four architectures.
+![Accuracy vs params](accuracy_vs_params_full_sweep.svg)
+
+- **Mixup α=0.2 is the best augmentation for every model** — consistent
+  with the pattern seen in the superseded editions.
+- **EfficientNet-B0** is the strongest of the four architectures, but only
+  by **0.53 pp** over MynaNet v1.
 - **MynaNet v1**, a from-scratch depthwise-separable CNN designed for
   Cortex-M7 deployment, needs only 328.8K params (13× fewer than
   MobileNetV3-Small, 73× fewer than ResNet-50) yet beats both of them
-  and sits within 1.4 pp of EfficientNet-B0 — the best accuracy-per-parameter
+  and sits within 0.53 pp of EfficientNet-B0 — the best accuracy-per-parameter
   trade-off of the four.
 - The three hardest classes across every model are **Pied Fantail**,
   **Common Myna**, and **Ornate Sunbird**, which also have the smallest
@@ -44,10 +49,16 @@ Single seed (42) per model so far — mel spectrogram features, Mixup
 
 ## Per-model classification reports
 
-- `../results_v2_16k_mobilenetv3s_linux/mobilenetv3s_mel_pretrained_mixup0.2_seed42/classification_report.txt`
-- `../results_v2_16k_efficientnetb0_linux/efficientnetb0_mel_pretrained_mixup0.2_seed42/classification_report.txt`
-- `../results_v2_16k_resnet50_linux/resnet50_mel_pretrained_mixup0.2_seed42/classification_report.txt`
+Each (model, augmentation, seed) triple has its own results directory;
+best-augmentation (mixup0.2), seed 42 examples:
+
+- `../results_v2_16k_mobilenetv3s_mixup0.2_seed42_linux/mobilenetv3s_mel_pretrained_mixup0.2_seed42/classification_report.txt`
+- `../results_v2_16k_efficientnetb0_mixup0.2_seed42_linux/efficientnetb0_mel_pretrained_mixup0.2_seed42/classification_report.txt`
+- `../results_v2_16k_resnet50_mixup0.2_seed42_linux/resnet50_mel_pretrained_mixup0.2_seed42/classification_report.txt`
 - `../results_linux/v1_dscnn_se_res_att_wide_mels80_drop05_rand42_warm50_mixup0.2_split80:10:10_linux/classification_report_{fp32,int8}.txt`
+
+Swap `seed42` for `seed100`/`seed786` and `mixup0.2` for `noaug`/`specaug`
+(MynaNet: `_specaugment`) to find any of the other 36 runs.
 
 ## Reproduction
 
