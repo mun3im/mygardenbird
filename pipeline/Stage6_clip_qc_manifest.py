@@ -339,7 +339,7 @@ def _parse_stem(wav_name):
 TAXONOMY_COLS = ["xc_url", "subspecies", "ebird_code",
                  "taxonomy_authority", "taxonomy_version", "taxonomy_access_date"]
 TAXONOMY_AUTHORITY = "eBird/Clements Checklist"
-TAXONOMY_VERSION = "v2024"
+TAXONOMY_VERSION = "v2025"
 TAXONOMY_ACCESS_DATE = "2026-02-23"
 
 
