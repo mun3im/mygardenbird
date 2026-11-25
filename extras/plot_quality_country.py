@@ -9,13 +9,19 @@ Two-panel figure:
 Output: fig/quality_country.pdf + fig/quality_country.png
 """
 
+import argparse
 from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 import pandas as pd
 
-MANIFEST = Path("/Volumes/Evo/MYGARDENBIRD/project_csv/recordings.csv")
-OUT_DIR  = Path("/home/muneim/Dropbox/Paper2_Scientific Data/fig")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--manifest", default="/Volumes/Evo/MYGARDENBIRD/project_csv/recordings.csv",
+                 help="recordings.csv to plot (pass a snapshot copy to regenerate a paper figure)")
+_ap.add_argument("--out-dir", default="/home/muneim/Dropbox/Paper2_MyGardenBird_SciData/fig")
+_args = _ap.parse_args()
+MANIFEST = Path(_args.manifest)
+OUT_DIR  = Path(_args.out_dir)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 EXCLUDE = {"Common myna", "Zebra dove"}
@@ -73,7 +79,7 @@ for quality in ["A", "B", "C", "D"]:
 
 ax1.set_xticks(range(len(quality_ct)))
 ax1.set_xticklabels(species_labels, fontsize=8, fontfamily="serif", rotation=45, ha="right")
-ax1.set_ylabel("Number of clips", fontsize=9, fontfamily="serif")
+ax1.set_ylabel("Number of source recordings", fontsize=9, fontfamily="serif")
 ax1.set_title("(a) Xeno-canto quality per species",
               fontsize=10, fontfamily="serif", pad=6)
 ax1.set_ylim(0, 160)

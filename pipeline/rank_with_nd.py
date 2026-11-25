@@ -72,11 +72,21 @@ def main():
             gstats = json.load(f)
     missing_global = [k for k, v in gstats.items() if not v.get("global_files")]
 
-    rows = []
+    # Per-species-CSV filenames are inconsistently cased (e.g. Asian_koel.csv
+    # vs. Asian_Koel.csv for the same species) -- merge case-insensitively so
+    # one species' recordings aren't split across two ranking rows.
+    by_key = {}   # lowercase species -> (display_name, list of recs)
     for path in sorted(csv_dir.glob("*.csv")):
         species = path.stem.replace("_", " ")
+        key = species.lower()
         with open(path, newline="") as f:
             recs = list(csv.DictReader(f))
+        if key not in by_key:
+            by_key[key] = [species, []]
+        by_key[key][1].extend(recs)
+
+    rows = []
+    for key, (species, recs) in by_key.items():
         if not recs:
             rows.append({"species": species, "reg_files": 0, "reg_hours": 0.0,
                          "nonnd_files": 0, "nonnd_hours": 0.0, "nd_files": 0,
@@ -86,7 +96,7 @@ def main():
 
         nonnd = [r for r in recs if not is_nd_licence(r.get("lic"))]
         nd = [r for r in recs if is_nd_licence(r.get("lic"))]
-        g = gstats.get(species, {})
+        g = gstats.get(species, gstats.get(key, {}))
 
         rows.append({
             "species": species,
@@ -95,7 +105,7 @@ def main():
             "nonnd_files": len(nonnd),
             "nonnd_hours": round(hours(nonnd), 2),
             "nd_files": len(nd),
-            "nd_pct": round(100.0 * len(nd) / len(recs), 1),
+            "nd_pct": round(100.0 * len(nd) / len(recs), 1) if recs else 0.0,
             "global_files": g.get("global_files", 0),
             "global_hours": round(g.get("global_hours", 0.0), 2),
             **grade_counts(nonnd),
