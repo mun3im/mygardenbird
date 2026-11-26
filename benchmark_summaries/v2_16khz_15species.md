@@ -2,10 +2,12 @@
 
 Benchmarks on the current dataset release
 ([v2.0](https://doi.org/10.5281/zenodo.24217498), DOI 10.5281/zenodo.24217498):
-15 species, CC BY-NC-ND sources removed throughout, source/site-disjoint
-80:10:10 MIP split (`metadata16khz/splits_mip_80_10_10.csv`), class sizes
-438–600 (not uniform — 11/15 classes reach 600; 4 fall short for lack of
-further non-ND regional recordings).
+15 species, 8,655 clips, CC BY-NC-ND and CC BY-SA sources excluded throughout,
+source-disjoint 80:10:10 MIP split (`metadata16khz/splits_mip_80_10_10.csv`;
+grouped by source recording only -- the site-disjoint partition is
+`splits_mip_80_10_10_sitegrouped.csv`), class sizes 432–600 (not uniform —
+11/15 classes reach 600; 4 fall short for lack of further usable regional
+recordings).
 
 Full 3-seed (42, 100, 786) × 3-augmentation sweep, mel spectrogram
 features, 866 test clips — 36/36 runs complete.
@@ -38,14 +40,15 @@ Mean ± std test accuracy over 3 seeds:
   `support` in each model's classification report) — consistent with the
   BirdNET zero-shot pass flagging many of the same species for review
   (see `../birdnet_results/v2_16khz_full/flagged_for_manual_review.csv`).
-- **Scarlet-backed Flowerpecker is confused for Ornate Sunbird far more
-  than the reverse** (BirdNET: 128/600 Flowerpecker clips called Sunbird,
-  vs. only 5/600 the other way). Manually reviewed the largest-contributing
-  source recordings (Geoff Carey, Telinga parabolic mic, clean audio,
-  no XC corrections since 2019) and found no annotation or recording-quality
-  issue — this is a genuine, direction-asymmetric acoustic confusion between
-  the two species, not a dataset artifact. See
-  `../birdnet_results/v2_16khz_full/sunbird_flowerpecker_confusion_review.md`.
+- **BirdNET assigns many Scarlet-backed Flowerpecker clips to Ornate Sunbird,
+  but at very low confidence** (124/600 Flowerpecker clips called Sunbird,
+  vs. 5/600 the other way). On those clips the median score is 0.0025 for
+  the Sunbird label and 0.0006 for the Flowerpecker label, and 97% have a
+  maximum score below 0.05, so the assignment is a low-confidence argmax
+  rather than evidence of acoustic confusion or mislabelling. Dataset-wide,
+  19.9% of clips score below 0.05 and accuracy on the rest is 99.2%. This
+  is a limit of the external validator on this class, as described in the
+  dataset paper's Technical Validation.
 
 ## Per-model classification reports
 
