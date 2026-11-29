@@ -2,14 +2,14 @@
 # ============================================================================
 # v2.0-fresh (Zenodo) 16kHz, 15-species -- split-approach ablation sweep
 # 4 models x 3 augmentations x seed 42, x 3 splitting approaches = 36 runs
-# CPU-only (--force_cpu). Idempotent: skips any run whose results.json
+# GPU (tf215_gpu env). Idempotent: skips any run whose results.json
 # already exists, so this script can be re-launched after any interruption
 # to resume exactly where it left off. See CLAUDE.md "Resuming interrupted
 # training sweeps" for the checkpoint file this reads/writes.
 # ============================================================================
 set -uo pipefail
 
-PY=~/miniconda3/envs/tf215_cpu/bin/python
+PY=~/miniconda3/envs/tf215_gpu/bin/python
 REPO_DIR="$HOME/Dropbox/Conda/MyGardenBird"
 DATASET_ROOT="/Volumes/Evo/MYGARDENBIRD_v2/mygardenbird16khz"
 META_DIR="/Volumes/Evo/MYGARDENBIRD_v2/metadata16khz"
@@ -24,7 +24,7 @@ declare -A SPLIT_CSV=(
   [baseline]="$META_DIR/splits_baseline_nogroup_80_10_10.csv"
 )
 
-MODELS=(mobilenetv3s resnet50 vgg16 efficientnetb0)
+MODELS=(mobilenetv3s resnet50 efficientnetb0 vgg16)
 SEED=42
 
 run_one() {
@@ -55,7 +55,6 @@ run_one() {
         --sample_rate 16000 \
         --seed "$SEED" \
         --use_pretrained \
-        --force_cpu \
         --output_dir "$base_dir" \
         "${aug_flags[@]}"
     local rc=$?
@@ -68,6 +67,15 @@ run_one() {
         echo "[FAIL] $tag (exit $rc)"
     fi
 }
+
+# Priority block: headline split-ablation figure (README) is EfficientNetB0 +
+# mixup0.2 across the three splitting approaches (no-partition baseline,
+# source/fileid-grouped, site-grouped). Run these three first so the figure
+# can be built as soon as possible; everything else below is postponed
+# behind this block but still runs automatically afterward (idempotent skip).
+for split_name in baseline filename site; do
+    run_one "$split_name" efficientnetb0 mixup0.2 --mixup 0.2
+done
 
 for split_name in filename site baseline; do
     for model in "${MODELS[@]}"; do

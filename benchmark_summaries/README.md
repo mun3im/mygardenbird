@@ -7,6 +7,7 @@ Pretrained-CNN and from-scratch-CNN benchmarks for the MyGardenBird v2.0
 | Summary | Dataset | Species | Models | Experiments |
 |---|---|---|---|---|
 | [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, MynaNet v1 | 36/36 (full 3-seed × 3-augmentation sweep complete) |
+| [`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, VGG16 | 36/36 (4 models × 3 augmentations × 3 split strategies, seed 42, complete) |
 
 ## Accuracy vs. Model Size
 
@@ -28,11 +29,25 @@ MobileNetV3-Small and 73× fewer than ResNet-50, the best accuracy-per-param
 trade-off of the four. Full per-augmentation breakdown and per-class
 details in [`v2_16khz_15species.md`](v2_16khz_15species.md).
 
-## Regenerating the Plot
+## Split-approach Ablation
+
+Same model/augmentation/seed, only the train/val/test split assignment
+changes — quantifying how much a leakage-prone split inflates accuracy,
+across all four Stage 9 CNNs including VGG16:
+
+![Split ablation (v2.0, Mixup 0.2)](split_ablation_mixup0.2.svg)
+
+No-partition (clip-level random, leakage-prone) splits inflate accuracy by
+**4–14 points** over either grouped split, across all 12 model ×
+augmentation cells. Full 36-run matrix and findings in
+[`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md).
+
+## Regenerating the Plots
 
 ```bash
 cd benchmark_summaries
 python3 accuracy_vs_params_full_sweep_figure.py
+python3 split_ablation_figure.py
 ```
 
 ## Regenerating the Underlying Data

@@ -49,6 +49,37 @@ this is checkable.
 Fine-tuned CNN benchmarks on this dataset are in
 [`benchmark_summaries/`](benchmark_summaries/README.md).
 
+### Why the split grouping matters
+
+**v2.0 15-species, seed 42, all four Stage 9 CNNs** — same model, same
+augmentation, same hyperparameters per cell, only the train/val/test split
+assignment changes. Best-case configuration (Mixup α=0.2) per model:
+
+| Model | No partition (**leakage-prone**) | Source-grouped (**recommended**) | Site-grouped |
+|---|---:|---:|---:|
+| EfficientNet-B0 | 98.03% | 91.45% | 94.11% |
+| VGG16 | 97.57% | 90.30% | 90.99% |
+| ResNet-50 | 98.03% | 87.53% | 88.34% |
+| MobileNetV3-Small | 96.99% | 88.22% | 87.07% |
+
+Splitting at the clip level lets segments from the same Xeno-canto recording
+land in both train and test, inflating accuracy by roughly **4–14 points**
+over either grouped split, in every one of the 12 model × augmentation
+cells tested (36-run full matrix in
+[`benchmark_summaries/split_ablation_v2_16khz.md`](benchmark_summaries/split_ablation_v2_16khz.md)).
+This is why every split shipped with the dataset groups clips by source or
+by recordist/site rather than randomly — a naive split overstates how well
+a model generalizes to a genuinely new recording.
+
+Note: source-grouped and site-grouped partition the data along different
+axes (one source recording vs. one recordist/location), not a strict vs.
+loose version of the same grouping, so their accuracies aren't directly
+comparable as "stricter is lower." These are single-seed (42) numbers on an
+866-clip test set, so the few-point gap between them is within the range of
+ordinary sampling noise for some models — which specific clips land in test
+differs between the two schemes. The robust comparison here is each
+grouped split against the ungrouped baseline, not grouped-vs-grouped.
+
 ## Pipeline
 
 <p align="center">
