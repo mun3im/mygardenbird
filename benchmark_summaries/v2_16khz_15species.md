@@ -45,7 +45,7 @@ for size/accuracy comparison. Acc/Param uses the Mixup α=0.2 column.
   sample counts or the fewest unique source recordings (see per-class
   `support` in each model's classification report) — consistent with the
   BirdNET zero-shot pass flagging many of the same species for review
-  (see `../birdnet_results/v2_16khz_full/flagged_for_manual_review.csv`).
+  (see `../birdnet_results/flagged_for_manual_review.csv`).
 - **BirdNET assigns many Scarlet-backed Flowerpecker clips to Ornate Sunbird,
   but at very low confidence** (124/600 Flowerpecker clips called Sunbird,
   vs. 5/600 the other way). On those clips the median score is 0.0025 for

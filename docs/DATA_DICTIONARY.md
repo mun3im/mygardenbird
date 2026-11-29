@@ -87,7 +87,7 @@ rows. An earlier release accumulated 506 stale rows exactly this way.
 
 ## 1. `project_csv/recordings.csv` — source recordings
 
-One row per Xeno-canto recording that contributes at least one clip. **1,732
+One row per Xeno-canto recording that contributes at least one clip. **1,739
 rows in v2.0.** Primary key `source_id`; the functional dependency
 `source_id → species_common` holds, so a recording contributes to exactly one
 class.
@@ -126,7 +126,7 @@ correct relationally: a missing value must not match another missing value.
 
 ## 2. `metadata{16,44}khz/clips.csv` — extracted clips
 
-One row per released clip. **8,659 rows at 16 kHz, 8,287 at 44.1 kHz.** Same
+One row per released clip. **8,655 rows at 16 kHz, 8,290 at 44.1 kHz.** Same
 schema for both.
 
 | Field | Type | Description | Example |

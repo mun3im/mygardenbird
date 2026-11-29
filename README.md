@@ -17,11 +17,11 @@ it, not the data.
 | | |
 |---|---|
 | Release | **v2.0** (2026-11-14) |
-| Species | **15** Malaysian garden birds, **438–600** clips each |
-| Clips | **8,659** manually verified 3-second segments (16 kHz); 8,287 at 44.1 kHz |
+| Species | **15** Malaysian garden birds, **432–600** clips each |
+| Clips | **8,655** manually verified 3-second segments (16 kHz); 8,290 at 44.1 kHz |
 | Sample rates | 16 kHz, and a 44.1 kHz subset — not an upsampling |
 | Splits | 80:10:10, 75:10:15, 70:15:15, plus a **site-grouped** 80:10:10 |
-| Sources | **1,732** unique Xeno-canto recordings, each verified individually |
+| Sources | **1,739** unique Xeno-canto recordings, each verified individually |
 
 Class sizes are uneven because recordings licensed CC BY-NC-ND are excluded
 throughout — segmentation produces a derivative work — and four species run out
@@ -35,12 +35,12 @@ the top-scoring class among the fifteen.
 
 | Sample rate | Accuracy | 95% CI | Macro AUC | *n* |
 |---|---:|---:|---:|---:|
-| 16 kHz | **94.83%** | 94.34–95.27 | 0.9876 | 8,659 |
-| 44.1 kHz | **95.58%** | 95.12–96.01 | 0.9873 | 8,287 |
+| 16 kHz | **95.05%** | 94.58–95.49 | 0.9881 | 8,655 |
+| 44.1 kHz | **95.75%** | 95.30–96.17 | 0.9877 | 8,290 |
 
 Run unrestricted over BirdNET's full 6,522-class label set, top-1 matches the
-MyGardenBird label for 71.5% of clips and falls outside the fifteen for 28.1%.
-**18.0% of those out-of-set predictions name a congener of the true species** —
+MyGardenBird label for 71.6% of clips and falls outside the fifteen for 28.0%.
+**About 18% of those out-of-set predictions name a congener of the true species** —
 evidence that accuracy measured on these fifteen classes is an upper bound
 rather than expected field performance, since the confusable close relatives are
 not in the label set. Per-clip predictions are published with the dataset so

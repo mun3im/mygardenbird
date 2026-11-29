@@ -1,0 +1,48 @@
+BirdNET v2.4 Zero-Shot Evaluation — MyGardenBird
+============================================================
+Splits CSV : all clips (no split)
+Test clips : 8655
+Accuracy   : 95.05%
+Macro AUC  : 0.9881
+============================================================
+
+                             precision    recall  f1-score   support
+
+                 Asian Koel     0.9765    0.9700    0.9732       600
+        Collared Kingfisher     0.9840    0.9754    0.9797       568
+                Common Iora     0.9430    0.9650    0.9539       600
+                Common Myna     0.9148    0.9483    0.9313       600
+          Common Tailorbird     0.9419    0.9450    0.9434       600
+         Coppersmith Barbet     0.9916    0.9867    0.9891       600
+      Large-tailed Nightjar     0.9772    1.0000    0.9885       600
+             Ornate Sunbird     0.7725    0.9733    0.8614       600
+               Pied Fantail     0.9950    0.9167    0.9542       432
+Scarlet-backed Flowerpecker     0.9887    0.7317    0.8410       600
+               Spotted Dove     0.9735    0.9783    0.9759       600
+    White-breasted Waterhen     0.9838    0.9100    0.9455       600
+  White-throated Kingfisher     0.9818    0.9867    0.9842       600
+       Yellow-vented Bulbul     0.9418    0.9780    0.9596       546
+                 Zebra Dove     0.9712    0.9941    0.9825       509
+
+                   accuracy                         0.9505      8655
+                  macro avg     0.9558    0.9506    0.9509      8655
+               weighted avg     0.9549    0.9505    0.9503      8655
+
+============================================================
+Per-class AUC (one-vs-rest):
+  Asian Koel                   0.9819
+  Collared Kingfisher          0.9993
+  Common Iora                  0.9746
+  Common Myna                  0.9679
+  Common Tailorbird            0.9836
+  Coppersmith Barbet           0.9982
+  Large-tailed Nightjar        1.0000
+  Ornate Sunbird               0.9921
+  Pied Fantail                 0.9873
+  Scarlet-backed Flowerpecker  0.9821
+  Spotted Dove                 0.9907
+  White-breasted Waterhen      0.9677
+  White-throated Kingfisher    0.9986
+  Yellow-vented Bulbul         0.9984
+  Zebra Dove                   0.9993
+  Macro avg                    0.9881

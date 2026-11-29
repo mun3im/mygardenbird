@@ -81,11 +81,11 @@ non-ND) and should not be quoted.
 | 16 | Brown-throated Sunbird | 199 | 1.98 | 37 | 18.6 | -- |
 | 17 | Ashy Tailorbird | 193 | 1.86 | 69 | 35.8 | -- |
 | 18 | **Scarlet-backed Flowerpecker** | 173 | 1.47 | 34 | 19.7 | 600 |
-| 19 | **Collared Kingfisher** | 172 | 1.24 | 46 | 26.7 | 558 |
-| 20 | **Pied Fantail** | 146 | 1.33 | 50 | 34.2 | 438 |
-| 21 | **Yellow-vented Bulbul** | 144 | 1.82 | 32 | 22.2 | 540 |
+| 19 | **Collared Kingfisher** | 172 | 1.24 | 46 | 26.7 | 568 |
+| 20 | **Pied Fantail** | 146 | 1.33 | 50 | 34.2 | 432 |
+| 21 | **Yellow-vented Bulbul** | 144 | 1.82 | 32 | 22.2 | 546 |
 | 22 | House Crow | 137 | 1.23 | 31 | 22.6 | -- |
-| 23 | **Zebra Dove** | 137 | 1.19 | 34 | 24.8 | 523 |
+| 23 | **Zebra Dove** | 137 | 1.19 | 34 | 24.8 | 509 |
 | 24 | Scaly-breasted Munia | 134 | 1.09 | 36 | 26.9 | -- |
 | 25 | Blue-tailed Bee-eater | 126 | 1.03 | 39 | 31.0 | -- |
 
@@ -110,24 +110,24 @@ non-ND) and should not be quoted.
 |   15 | Brown-throated Sunbird                                              |          162 |         1.68 |         -- |
 |   16 | Lineated Barbet                                                     |          154 |         1.25 |         -- |
 |   17 | **Scarlet-backed Flowerpecker**                                     |          139 |         1.16 |        600 |
-|   18 | **Collared Kingfisher**                                             |          126 |         0.85 |        558 |
+|   18 | **Collared Kingfisher**                                             |          126 |         0.85 |        568 |
 |   19 | Ashy Tailorbird                                                     |          124 |         1.21 |         -- |
-|   20 | **Yellow-vented Bulbul**                                            |          112 |         1.42 |        540 |
+|   20 | **Yellow-vented Bulbul**                                            |          112 |         1.42 |        546 |
 |   21 | House Crow                                                          |          106 |         0.95 |         -- |
-|   22 | **Zebra Dove**                                                      |          103 |         0.93 |        523 |
+|   22 | **Zebra Dove**                                                      |          103 |         0.93 |        509 |
 |   23 | Scaly-breasted Munia                                                |           98 |         0.86 |         -- |
-|   24 | **Pied Fantail**                                                    |           96 |          0.9 |        438 |
+|   24 | **Pied Fantail**                                                    |           96 |          0.9 |        432 |
 |   25 | Blue-tailed Bee-eater                                               |           87 |         0.71 |         -- |
 
 The Olive-backed Sunbird complex's 272 non-ND files include taxa excluded from the class; the eligible *C. ornatus* pool is 183 (28 *ornatus* + 56 *flammaxillaris* + 8 *rhizophorae* + 91 blank-tag), still above the 139 line.
 
 **Source count, not hours, bounds the class size.** Because segmentation
-samples sparsely (at most 10 segments per recording, 4.2-6.3 clips per
+samples sparsely (at most 10 segments per recording, 4.1-6.3 clips per
 contributing source), a class needs roughly 120-140 usable *recordings* to
 reach 600 clips. Among the classes that reached 600, the fewest usable sources
 is 139 (Scarlet-backed Flowerpecker); among the four that did not, the most is
 126 (Collared Kingfisher). Hours do not separate them: the Flowerpecker reached
-600 from 1.16 non-ND hours, while the Yellow-vented Bulbul stopped at 540 from
+600 from 1.16 non-ND hours, while the Yellow-vented Bulbul stopped at 546 from
 1.42. Supply alone did not decide the species list either: 17 of the 50 species
 have at least 139 usable files, including six that are not in the dataset
 (Swinhoe's White-eye, Greater Racket-tailed Drongo, Eurasian Tree Sparrow,

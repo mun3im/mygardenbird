@@ -1,0 +1,87 @@
+{
+  "splits_csv": "all clips (no split)",
+  "total_test_clips": 8290,
+  "accuracy": 0.957539,
+  "macro_auc": 0.987701,
+  "per_class_auc": {
+    "Asian Koel": 0.9867,
+    "Collared Kingfisher": 0.9994,
+    "Common Iora": 0.9814,
+    "Common Myna": 0.972,
+    "Common Tailorbird": 0.9722,
+    "Coppersmith Barbet": 0.9988,
+    "Large-tailed Nightjar": 0.9999,
+    "Ornate Sunbird": 0.9941,
+    "Pied Fantail": 0.9826,
+    "Scarlet-backed Flowerpecker": 0.9798,
+    "Spotted Dove": 0.9932,
+    "White-breasted Waterhen": 0.9594,
+    "White-throated Kingfisher": 0.9978,
+    "Yellow-vented Bulbul": 0.9988,
+    "Zebra Dove": 0.9993
+  },
+  "unrestricted_top1_accuracy": 0.760072,
+  "unrestricted_out_of_set_rate": 0.235223,
+  "per_class_unrestricted": {
+    "Asian Koel": {
+      "top1_accuracy": 0.8911,
+      "out_of_set_rate": 0.1071
+    },
+    "Collared Kingfisher": {
+      "top1_accuracy": 0.8783,
+      "out_of_set_rate": 0.118
+    },
+    "Common Iora": {
+      "top1_accuracy": 0.5068,
+      "out_of_set_rate": 0.4898
+    },
+    "Common Myna": {
+      "top1_accuracy": 0.488,
+      "out_of_set_rate": 0.5034
+    },
+    "Common Tailorbird": {
+      "top1_accuracy": 0.7287,
+      "out_of_set_rate": 0.2611
+    },
+    "Coppersmith Barbet": {
+      "top1_accuracy": 0.893,
+      "out_of_set_rate": 0.1035
+    },
+    "Large-tailed Nightjar": {
+      "top1_accuracy": 0.9948,
+      "out_of_set_rate": 0.0052
+    },
+    "Ornate Sunbird": {
+      "top1_accuracy": 0.6931,
+      "out_of_set_rate": 0.2945
+    },
+    "Pied Fantail": {
+      "top1_accuracy": 0.6822,
+      "out_of_set_rate": 0.313
+    },
+    "Scarlet-backed Flowerpecker": {
+      "top1_accuracy": 0.2954,
+      "out_of_set_rate": 0.6995
+    },
+    "Spotted Dove": {
+      "top1_accuracy": 0.9289,
+      "out_of_set_rate": 0.0711
+    },
+    "White-breasted Waterhen": {
+      "top1_accuracy": 0.8024,
+      "out_of_set_rate": 0.1942
+    },
+    "White-throated Kingfisher": {
+      "top1_accuracy": 0.9398,
+      "out_of_set_rate": 0.0602
+    },
+    "Yellow-vented Bulbul": {
+      "top1_accuracy": 0.7856,
+      "out_of_set_rate": 0.2087
+    },
+    "Zebra Dove": {
+      "top1_accuracy": 0.9372,
+      "out_of_set_rate": 0.0544
+    }
+  }
+}
