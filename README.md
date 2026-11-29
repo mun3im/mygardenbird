@@ -55,7 +55,7 @@ Fine-tuned CNN benchmarks on this dataset are in
 augmentation, same hyperparameters per cell, only the train/val/test split
 assignment changes. Best-case configuration (Mixup α=0.2) per model:
 
-| Model | No partition (**leakage-prone**) | Source-grouped (**recommended**) | Site-grouped |
+| Model | No partition (**leakage-prone**) | Source-grouped | Site-grouped (**recommended**) |
 |---|---:|---:|---:|
 | EfficientNet-B0 | 98.03% | 91.45% | 94.11% |
 | VGG16 | 97.57% | 90.30% | 90.99% |

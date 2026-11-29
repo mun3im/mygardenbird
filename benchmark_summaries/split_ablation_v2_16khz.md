@@ -8,8 +8,8 @@ all 80:10:10, 866-clip test set.
 
 | Split | CSV | Grouping |
 |---|---|---|
-| Source-grouped (**recommended**) | `splits_mip_80_10_10.csv` | by Xeno-Canto `source_id` |
-| Site-grouped | `splits_mip_80_10_10_sitegrouped.csv` | by (recordist, rounded lat/lon) |
+| Source-grouped | `splits_mip_80_10_10.csv` | by Xeno-Canto `source_id` |
+| Site-grouped (**recommended**) | `splits_mip_80_10_10_sitegrouped.csv` | by (recordist, rounded lat/lon) |
 | No partition (**leakage-prone**, ablation only) | `splits_baseline_nogroup_80_10_10.csv` | none — clip-level random |
 
 ![Split ablation, Mixup 0.2](split_ablation_mixup0.2.svg)
