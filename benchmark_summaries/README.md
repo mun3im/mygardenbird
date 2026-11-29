@@ -16,18 +16,22 @@ mean ± std over 3 seeds, best augmentation (Mixup α=0.2) per model:
 
 ![Accuracy vs params (v2.0)](accuracy_vs_params_full_sweep.svg)
 
-| Model | Params | Test Acc (Mixup α=0.2) |
-|---|---:|---:|
-| EfficientNet-B0 | 4.38M | **91.72% ± 0.29%** |
-| MynaNet v1 (INT8) | 0.33M | 91.19% ± 1.20% |
-| ResNet-50 | 24.12M | 90.72% ± 0.89% |
-| MobileNetV3-Small | 1.24M | 88.53% ± 0.76% |
+| Model | Params | Test Acc (Mixup α=0.2) | Acc/Param (%/M) |
+|---|---:|---:|---:|
+| MynaNet v1 (INT8) | 0.33M | 91.19% ± 1.20% | **277.3** |
+| MobileNetV3-Small | 1.24M | 88.53% ± 0.76% | 71.4 |
+| EfficientNet-B0 | 4.38M | **91.72% ± 0.29%** | 20.9 |
+| VGG16 (seed 42 only) | 14.85M | 90.30% | 6.1 |
+| ResNet-50 | 24.12M | 90.72% ± 0.89% | 3.8 |
 
 MynaNet v1 — a from-scratch depthwise-separable CNN sized for Cortex-M7
 deployment — gets within 0.53 pp of EfficientNet-B0 at 13× fewer params than
 MobileNetV3-Small and 73× fewer than ResNet-50, the best accuracy-per-param
-trade-off of the four. Full per-augmentation breakdown and per-class
-details in [`v2_16khz_15species.md`](v2_16khz_15species.md).
+trade-off of the four. VGG16 is not part of the 3-seed main sweep — its
+number above is seed 42 only, from the split-ablation sweep's source-grouped
+split (see below), shown here for size comparison. Full per-augmentation
+breakdown and per-class details in
+[`v2_16khz_15species.md`](v2_16khz_15species.md).
 
 ## Split-approach Ablation
 

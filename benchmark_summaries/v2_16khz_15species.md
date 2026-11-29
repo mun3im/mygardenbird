@@ -16,12 +16,18 @@ features, 866 test clips — 36/36 runs complete.
 
 Mean ± std test accuracy over 3 seeds:
 
-| Model | Params | No Aug | SpecAugment | Mixup α=0.2 (best) |
-|---|---:|---:|---:|---:|
-| EfficientNet-B0 | 4.38M | 90.38% ± 0.43% | 90.92% ± 0.42% | **91.72% ± 0.29%** |
-| MynaNet v1 (INT8 TFLite) | 328.8K | 89.49% ± 1.00% | 90.45% ± 0.92% | **91.19% ± 1.20%** |
-| ResNet-50 | 24.12M | 86.57% ± 0.76% | 87.30% ± 2.01% | **90.72% ± 0.89%** |
-| MobileNetV3-Small | 1.24M | 85.18% ± 0.80% | 87.99% ± 0.62% | **88.53% ± 0.76%** |
+| Model | Params | No Aug | SpecAugment | Mixup α=0.2 (best) | Acc/Param (%/M) |
+|---|---:|---:|---:|---:|---:|
+| MynaNet v1 (INT8 TFLite) | 328.8K | 89.49% ± 1.00% | 90.45% ± 0.92% | **91.19% ± 1.20%** | **277.3** |
+| MobileNetV3-Small | 1.24M | 85.18% ± 0.80% | 87.99% ± 0.62% | **88.53% ± 0.76%** | 71.4 |
+| EfficientNet-B0 | 4.38M | 90.38% ± 0.43% | 90.92% ± 0.42% | **91.72% ± 0.29%** | 20.9 |
+| VGG16† | 14.85M | 84.76% | 82.22% | **90.30%** | 6.1 |
+| ResNet-50 | 24.12M | 86.57% ± 0.76% | 87.30% ± 2.01% | **90.72% ± 0.89%** | 3.8 |
+
+†VGG16 is not part of this 3-seed sweep — its numbers are seed 42 only,
+from the split-ablation sweep's source-grouped split (see
+[`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md)), included here
+for size/accuracy comparison. Acc/Param uses the Mixup α=0.2 column.
 
 ![Accuracy vs params](accuracy_vs_params_full_sweep.svg)
 
