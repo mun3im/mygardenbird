@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Accuracy vs params for the completed v2.0 full sweep (36/36 runs:
-4 models x 3 augmentations x 3 seeds), plus VGG16 (seed 42 only, from the
-split-ablation sweep's source-grouped split).
+"""Accuracy vs params for the completed v2.0 full sweep: 5 models
+(mobilenetv3s, efficientnetb0, resnet50, vgg16, mynanet) x 3 augmentations
+x 3 seeds (42, 100, 786) = 45 runs.
 
 Reads classification_report.txt + hyperparameters.txt from each
-results_v2_16k_<model>_<aug>_seed<N>_linux/ directory (Stage 9 models),
-classification_report_int8.txt from each
+results_v2_16k_<model>_<aug>_seed<N>_linux/ directory (Stage 9 models,
+including vgg16 seeds 100/786), classification_report_int8.txt from each
 results_linux/v1_dscnn_se_res_att_wide_mels80_drop05_rand<seed>_warm50[_<aug>]_split80:10:10_linux/
 directory (MynaNet v1, INT8 TFLite), and results.json from
 results_v2fresh_16k_cpu_splitablation/filename_linux/vgg16_mel_pretrained_<aug>_seed42/
-(VGG16).
+(VGG16 seed 42, which predates the seed100/786 completion runs and uses
+the split-ablation sweep's naming convention).
 """
 import glob
 import json
@@ -34,7 +35,7 @@ MODEL_LABELS = {
     "efficientnetb0": "EfficientNet-B0",
     "resnet50": "ResNet-50",
     "mynanet": "MynaNet v1 (INT8)",
-    "vgg16": "VGG16 (seed 42 only)",
+    "vgg16": "VGG16",
 }
 AUG_MARKERS = {
     "noaug": "o",
@@ -72,7 +73,7 @@ def collect():
     rows = []
     for d in glob.glob("../results_v2_16k_*_linux"):
         m = re.match(
-            r"\.\./results_v2_16k_(mobilenetv3s|efficientnetb0|resnet50)_"
+            r"\.\./results_v2_16k_(mobilenetv3s|efficientnetb0|resnet50|vgg16)_"
             r"(noaug|specaug|mixup0\.2)_seed(\d+)_linux",
             d,
         )
@@ -181,7 +182,7 @@ def main():
     ax.set_ylabel("Test Accuracy (%)", fontsize=11)
     ax.set_title(
         f"Accuracy vs. Model Size — MyGardenBird v2.0 full sweep\n"
-        f"({n_runs} runs; mean ± std over 3 seeds, VGG16 seed 42 only)",
+        f"({n_runs} runs; mean ± std over 3 seeds)",
         fontsize=11,
     )
     ax.grid(True, which="both", linestyle=":", alpha=0.5)

@@ -10,7 +10,8 @@ grouped by source recording only -- the site-disjoint partition is
 recordings).
 
 Full 3-seed (42, 100, 786) × 3-augmentation sweep, mel spectrogram
-features, 866 test clips — 36/36 runs complete.
+features, 866 test clips — 45/45 runs complete (includes VGG16, added
+after the original 36-run sweep using the same source-grouped split).
 
 ## Results
 
@@ -21,13 +22,14 @@ Mean ± std test accuracy over 3 seeds:
 | MynaNet v1 (INT8 TFLite) | 328.8K | 89.49% ± 1.00% | 90.45% ± 0.92% | **91.19% ± 1.20%** | **277.3** |
 | MobileNetV3-Small | 1.24M | 85.18% ± 0.80% | 87.99% ± 0.62% | **88.53% ± 0.76%** | 71.4 |
 | EfficientNet-B0 | 4.38M | 90.38% ± 0.43% | 90.92% ± 0.42% | **91.72% ± 0.29%** | 20.9 |
-| VGG16† | 14.85M | 84.76% | 82.22% | **90.30%** | 6.1 |
+| VGG16 | 14.85M | 85.68% ± 0.87% | 85.03% ± 2.01% | **90.99% ± 0.68%** | 6.1 |
 | ResNet-50 | 24.12M | 86.57% ± 0.76% | 87.30% ± 2.01% | **90.72% ± 0.89%** | 3.8 |
 
-†VGG16 is not part of this 3-seed sweep — its numbers are seed 42 only,
-from the split-ablation sweep's source-grouped split (see
-[`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md)), included here
-for size/accuracy comparison. Acc/Param uses the Mixup α=0.2 column.
+VGG16's seed 42 cell comes from the split-ablation sweep's source-grouped
+split (see [`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md)),
+which uses the same split CSV as this sweep; seeds 100/786 were run
+afterward to complete 3-seed coverage. Acc/Param uses the Mixup α=0.2
+column.
 
 ![Accuracy vs params](accuracy_vs_params_full_sweep.svg)
 
@@ -74,7 +76,7 @@ Swap `seed42` for `seed100`/`seed786` and `mixup0.2` for `noaug`/`specaug`
 ```bash
 # CNN backbones (Stage 9)
 python pipeline/Stage9_train_mygardenbird_multifeature.py \
-    --model {mobilenetv3s,efficientnetb0,resnet50} --feature mel --mixup 0.2 --seed 42 \
+    --model {mobilenetv3s,efficientnetb0,resnet50,vgg16} --feature mel --mixup 0.2 --seed 42 \
     --splits_csv /Volumes/Evo/MYGARDENBIRD_v2/metadata16khz/splits_mip_80_10_10.csv \
     --dataset_root /Volumes/Evo/MYGARDENBIRD_v2/mygardenbird16khz
 
