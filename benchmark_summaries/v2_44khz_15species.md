@@ -1,0 +1,49 @@
+# MyGardenBird v2.0 — 44.1 kHz, 15 species (in progress)
+
+Benchmarks on the 44.1 kHz subset of the current dataset release
+([v2.0](https://doi.org/10.5281/zenodo.24217498)): 15 species, 8,290 clips,
+source-disjoint 80:10:10 MIP split (`metadata44khz/splits_mip_80_10_10.csv`),
+mel spectrogram features at the native 44.1 kHz rate, 829 test clips.
+
+Same protocol as the 16 kHz sweep
+([`v2_16khz_15species.md`](v2_16khz_15species.md)): 3 seeds (42, 100, 786)
+× 3 augmentations, ImageNet-pretrained, GPU.
+
+**Status: 18/36 Stage 9 runs complete** — MobileNetV3-Small and
+EfficientNet-B0 done; ResNet-50 running; VGG16 running separately on CPU;
+MynaNet variants pending.
+
+## Results
+
+Mean ± std test accuracy over 3 seeds:
+
+| Model | Params | No Aug | SpecAugment | Mixup α=0.2 |
+|---|---:|---:|---:|---:|
+| MobileNetV3-Small | 1.24M | 85.28% ± 0.78% | **89.95% ± 0.60%** | 89.14% ± 0.69% |
+| EfficientNet-B0 | 4.38M | 91.15% ± 1.34% | 92.28% ± 1.11% | **93.33% ± 0.83%** |
+| ResNet-50 | 24.12M | *running* | *pending* | *pending* |
+| VGG16 | 14.85M | *running (CPU)* | *pending* | *pending* |
+
+Compared with 16 kHz (best augmentation per model):
+
+| Model | 16 kHz | 44.1 kHz | Δ |
+|---|---:|---:|---:|
+| MobileNetV3-Small | 88.53% (Mixup) | 89.95% (SpecAugment) | +1.42 pp |
+| EfficientNet-B0 | 91.72% (Mixup) | 93.33% (Mixup) | +1.61 pp |
+
+- Both finished models score higher at 44.1 kHz than at 16 kHz, by about
+  1.5 pp. The two editions differ in clip count (8,290 vs 8,655) and test
+  set (829 vs 866 clips), so this is not a controlled sample-rate ablation.
+- For MobileNetV3-Small, SpecAugment edges out Mixup at 44.1 kHz; at 16 kHz
+  Mixup was best for every model.
+
+Per-run results: `../results_v2_44k_<model>_<aug>_seed<N>_linux/`.
+
+## Reproduction
+
+```bash
+python pipeline/Stage9_train_mygardenbird_multifeature.py \
+    --model efficientnetb0 --feature mel --mixup 0.2 --seed 42 --use_pretrained \
+    --splits_csv /Volumes/Evo/MYGARDENBIRD_v2/metadata44khz/splits_mip_80_10_10.csv \
+    --dataset_root /Volumes/Evo/MYGARDENBIRD_v2/mygardenbird44khz
+```
