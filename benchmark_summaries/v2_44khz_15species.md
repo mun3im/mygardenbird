@@ -9,9 +9,8 @@ Same protocol as the 16 kHz sweep
 ([`v2_16khz_15species.md`](v2_16khz_15species.md)): 3 seeds (42, 100, 786)
 × 3 augmentations, ImageNet-pretrained, GPU.
 
-**Status: 28/36 Stage 9 runs complete** — MobileNetV3-Small,
-EfficientNet-B0 and ResNet-50 done; VGG16 running on CPU (1/9 done);
-MynaNet variants (1o, 1q-16mel) running on GPU.
+**Status:** MobileNetV3-Small, EfficientNet-B0 and ResNet-50 (27 runs)
+and MynaNet 1o + 1q-16mel (18 runs) complete; VGG16 running on CPU (1/9 done).
 
 ## Results
 
@@ -39,6 +38,27 @@ Compared with 16 kHz (best augmentation per model):
   Mixup was best for every model.
 
 Per-run results: `../results_v2_44k_<model>_<aug>_seed<N>_linux/`.
+
+## MynaNet (from-scratch, INT8)
+
+INT8 TFLite test accuracy, mean ± std over 3 seeds (42, 100, 786), 829 test clips:
+
+| Variant | No Aug | SpecAugment | Mixup α=0.2 |
+|---|---:|---:|---:|
+| 1o (64 mels, global norm) | 89.75% ± 0.62% | 89.83% ± 1.01% | **90.91% ± 0.74%** |
+| 1q-16mel (16 mels, DrongoNet norm) | 89.95% ± 0.84% | 89.51% ± 0.86% | **91.15% ± 0.32%** |
+
+- Mixup is best for both variants. The 16-mel variant (sized to fit Cortex-M)
+  matches the 64-mel one, within seed noise.
+- Best MynaNet (91.15%) falls between MobileNetV3-Small and EfficientNet-B0.
+- Caveat: `pipeline/Stage9c_mynanet.py` resamples the 44.1 kHz clips to
+  16 kHz internally, so the MynaNet numbers are on the 44.1 kHz edition's
+  clips and split, not on 44.1 kHz features.
+- Results are in `../results_mygardenbird_1_linux/1o_mbv3_matchbox_15sp_*_split80:10:10_linux/`
+  (`classification_report_int8.txt`). These dir names carry no sample rate,
+  so a 16 kHz run of the same config would overwrite them.
+
+Reproduce with `run_v2fresh_gpu_44khz_mynanet.sh`.
 
 ## Reproduction
 
