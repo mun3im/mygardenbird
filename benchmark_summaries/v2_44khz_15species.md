@@ -9,9 +9,9 @@ Same protocol as the 16 kHz sweep
 ([`v2_16khz_15species.md`](v2_16khz_15species.md)): 3 seeds (42, 100, 786)
 × 3 augmentations, ImageNet-pretrained, GPU.
 
-**Status: 18/36 Stage 9 runs complete** — MobileNetV3-Small and
-EfficientNet-B0 done; ResNet-50 running; VGG16 running separately on CPU;
-MynaNet variants pending.
+**Status: 28/36 Stage 9 runs complete** — MobileNetV3-Small,
+EfficientNet-B0 and ResNet-50 done; VGG16 running on CPU (1/9 done);
+MynaNet variants (1o, 1q-16mel) running on GPU.
 
 ## Results
 
@@ -21,7 +21,7 @@ Mean ± std test accuracy over 3 seeds:
 |---|---:|---:|---:|---:|
 | MobileNetV3-Small | 1.24M | 85.28% ± 0.78% | **89.95% ± 0.60%** | 89.14% ± 0.69% |
 | EfficientNet-B0 | 4.38M | 91.15% ± 1.34% | 92.28% ± 1.11% | **93.33% ± 0.83%** |
-| ResNet-50 | 24.12M | *running* | *pending* | *pending* |
+| ResNet-50 | 24.12M | 89.79% ± 0.44% | 89.71% ± 0.35% | **91.76% ± 0.60%** |
 | VGG16 | 14.85M | *running (CPU)* | *pending* | *pending* |
 
 Compared with 16 kHz (best augmentation per model):
@@ -30,9 +30,10 @@ Compared with 16 kHz (best augmentation per model):
 |---|---:|---:|---:|
 | MobileNetV3-Small | 88.53% (Mixup) | 89.95% (SpecAugment) | +1.42 pp |
 | EfficientNet-B0 | 91.72% (Mixup) | 93.33% (Mixup) | +1.61 pp |
+| ResNet-50 | 90.72% (Mixup) | 91.76% (Mixup) | +1.04 pp |
 
-- Both finished models score higher at 44.1 kHz than at 16 kHz, by about
-  1.5 pp. The two editions differ in clip count (8,290 vs 8,655) and test
+- All three finished models score higher at 44.1 kHz than at 16 kHz, by
+  1.0–1.6 pp. The two editions differ in clip count (8,290 vs 8,655) and test
   set (829 vs 866 clips), so this is not a controlled sample-rate ablation.
 - For MobileNetV3-Small, SpecAugment edges out Mixup at 44.1 kHz; at 16 kHz
   Mixup was best for every model.

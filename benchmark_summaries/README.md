@@ -7,7 +7,7 @@ Pretrained-CNN and from-scratch-CNN benchmarks for the MyGardenBird v2.0
 | Summary | Dataset | Species | Models | Experiments |
 |---|---|---|---|---|
 | [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, MynaNet v1 | 36/36 (full 3-seed × 3-augmentation sweep complete) |
-| [`v2_44khz_15species.md`](v2_44khz_15species.md) | MyGardenBird v2.0 (44.1 kHz) | 15 | EfficientNet-B0, MobileNetV3-Small (ResNet-50, VGG16, MynaNet pending) | 18/36 (in progress) |
+| [`v2_44khz_15species.md`](v2_44khz_15species.md) | MyGardenBird v2.0 (44.1 kHz) | 15 | EfficientNet-B0, MobileNetV3-Small, ResNet-50 (VGG16, MynaNet pending) | 28/36 (in progress) |
 | [`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, VGG16 | 36/36 (4 models × 3 augmentations × 3 split strategies, seed 42, complete) |
 
 ## Accuracy vs. Model Size
