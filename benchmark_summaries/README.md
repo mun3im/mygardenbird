@@ -34,6 +34,14 @@ split (see below), shown here for size comparison. Full per-augmentation
 breakdown and per-class details in
 [`v2_16khz_15species.md`](v2_16khz_15species.md).
 
+### 44.1 kHz
+
+Same comparison on the 44.1 kHz edition (VGG16 still running on CPU; its
+points show the seeds finished so far). Details in
+[`v2_44khz_15species.md`](v2_44khz_15species.md).
+
+![Accuracy vs params (44.1 kHz)](accuracy_vs_params_44khz.svg)
+
 ## Split-approach Ablation
 
 Same model/augmentation/seed, only the train/val/test split assignment
@@ -53,6 +61,7 @@ augmentation cells. Full 36-run matrix and findings in
 cd benchmark_summaries
 python3 accuracy_vs_params_full_sweep_figure.py
 python3 split_ablation_figure.py
+python3 accuracy_vs_params_44khz_figure.py
 ```
 
 ## Regenerating the Underlying Data

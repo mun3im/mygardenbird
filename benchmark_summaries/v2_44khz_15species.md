@@ -14,6 +14,8 @@ and MynaNet 1o + 1q-16mel (18 runs) complete; VGG16 running on CPU (1/9 done).
 
 ## Results
 
+![Accuracy vs params (44.1 kHz)](accuracy_vs_params_44khz.svg)
+
 Mean ± std test accuracy over 3 seeds:
 
 | Model | Params | No Aug | SpecAugment | Mixup α=0.2 |
