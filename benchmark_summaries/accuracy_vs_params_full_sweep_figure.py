@@ -186,9 +186,9 @@ def main():
         fontsize=11,
     )
     ax.grid(True, which="both", linestyle=":", alpha=0.5)
-    ax.legend(fontsize=8, loc="center right", ncol=1)
+    ax.legend(fontsize=7, loc="center left", bbox_to_anchor=(1.01, 0.5))
     xmin, xmax = ax.get_xlim()
-    ax.set_xlim(xmin * 0.7, xmax * 1.6)
+    ax.set_xlim(xmin * 0.7, xmax * 1.4)
 
     fig.tight_layout()
     fig.savefig("accuracy_vs_params_full_sweep.pdf")
