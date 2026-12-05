@@ -168,7 +168,7 @@ def main():
             n_runs += len(pts)
         else:
             mean_params, mean_acc, std_acc = FALLBACK_SUMMARY[(model, aug)]
-            n_runs += 1
+            n_runs += 3  # fallback aggregates summarise 3 seeds
 
         label = f"{MODEL_LABELS.get(model, model)} — {AUG_LABELS.get(aug, aug)}"
         ax.errorbar(mean_params / 1e6, mean_acc, yerr=std_acc,

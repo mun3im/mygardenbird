@@ -6,8 +6,8 @@ Pretrained-CNN and from-scratch-CNN benchmarks for the MyGardenBird v2.0
 
 | Summary | Dataset | Species | Models | Experiments |
 |---|---|---|---|---|
-| [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, MynaNet v1 | 36/36 (full 3-seed × 3-augmentation sweep complete) |
-| [`v2_44khz_15species.md`](v2_44khz_15species.md) | MyGardenBird v2.0 (44.1 kHz) | 15 | EfficientNet-B0, MobileNetV3-Small, ResNet-50, MynaNet 1o/1q-16mel (VGG16 pending) | 46/54 (VGG16 in progress on CPU) |
+| [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, VGG16, MynaNet v1 | 45/45 (full 3-seed × 3-augmentation sweep complete) |
+| [`v2_44khz_15species.md`](v2_44khz_15species.md) | MyGardenBird v2.0 (44.1 kHz) | 15 | EfficientNet-B0, MobileNetV3-Small, ResNet-50, MynaNet 1o/1q-16mel (VGG16 pending) | 47/54 (VGG16 in progress on CPU, 2/9) |
 | [`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, VGG16 | 36/36 (4 models × 3 augmentations × 3 split strategies, seed 42, complete) |
 
 ## Accuracy vs. Model Size
@@ -22,15 +22,15 @@ mean ± std over 3 seeds, best augmentation (Mixup α=0.2) per model:
 | MynaNet v1 (INT8) | 0.33M | 91.19% ± 1.20% | **277.3** |
 | MobileNetV3-Small | 1.24M | 88.53% ± 0.76% | 71.4 |
 | EfficientNet-B0 | 4.38M | **91.72% ± 0.29%** | 20.9 |
-| VGG16 (seed 42 only) | 14.85M | 90.30% | 6.1 |
+| VGG16 | 14.85M | 90.99% ± 0.68% | 6.1 |
 | ResNet-50 | 24.12M | 90.72% ± 0.89% | 3.8 |
 
 MynaNet v1 — a from-scratch depthwise-separable CNN sized for Cortex-M7
 deployment — gets within 0.53 pp of EfficientNet-B0 at 13× fewer params than
 MobileNetV3-Small and 73× fewer than ResNet-50, the best accuracy-per-param
-trade-off of the four. VGG16 is not part of the 3-seed main sweep — its
-number above is seed 42 only, from the split-ablation sweep's source-grouped
-split (see below), shown here for size comparison. Full per-augmentation
+trade-off of the five. VGG16's seed 42 runs come from the split-ablation
+sweep's source-grouped split (see below); seeds 100 and 786 were run
+separately on the same split. Full per-augmentation
 breakdown and per-class details in
 [`v2_16khz_15species.md`](v2_16khz_15species.md).
 
