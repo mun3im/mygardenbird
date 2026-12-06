@@ -7,7 +7,7 @@ Pretrained-CNN and from-scratch-CNN benchmarks for the MyGardenBird v2.0
 | Summary | Dataset | Species | Models | Experiments |
 |---|---|---|---|---|
 | [`v2_16khz_15species.md`](v2_16khz_15species.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, VGG16, MynaNet v1 | 45/45 (full 3-seed × 3-augmentation sweep complete) |
-| [`v2_44khz_15species.md`](v2_44khz_15species.md) | MyGardenBird v2.0 (44.1 kHz) | 15 | EfficientNet-B0, MobileNetV3-Small, ResNet-50, MynaNet 1o/1q-16mel (VGG16 pending) | 47/54 (VGG16 in progress on CPU, 2/9) |
+| [`v2_44khz_15species.md`](v2_44khz_15species.md) | MyGardenBird v2.0 (44.1 kHz) | 15 | MynaNet 1o/1q-16mel; EfficientNet-B0, MobileNetV3-Small, ResNet-50, VGG16 being rerun at true 44.1 kHz | 18/54 (CNN rerun in progress) |
 | [`split_ablation_v2_16khz.md`](split_ablation_v2_16khz.md) | MyGardenBird v2.0 | 15 | EfficientNet-B0, ResNet-50, MobileNetV3-Small, VGG16 | 36/36 (4 models × 3 augmentations × 3 split strategies, seed 42, complete) |
 
 ## Accuracy vs. Model Size
@@ -36,8 +36,8 @@ breakdown and per-class details in
 
 ### 44.1 kHz
 
-Same comparison on the 44.1 kHz edition (VGG16 still running on CPU; its
-points show the seeds finished so far). Details in
+Same comparison on the 44.1 kHz edition (CNNs being rerun at true 44.1 kHz;
+points fill in as runs finish). Details in
 [`v2_44khz_15species.md`](v2_44khz_15species.md).
 
 ![Accuracy vs params (44.1 kHz)](accuracy_vs_params_44khz.svg)

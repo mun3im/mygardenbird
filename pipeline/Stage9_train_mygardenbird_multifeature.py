@@ -122,6 +122,7 @@ TARGET_SPEC_WIDTH = 224
 TARGET_SPEC_HEIGHT = 224
 PREPROCESS_FN = None
 MIXUP_ALPHA = None   # Set from --mixup arg when mixup is active
+MEL_CACHE = None     # stage9_mel_cache.MelCache, set in main() unless --no_mel_cache
 
 
 # ============================================================================
@@ -167,6 +168,16 @@ def audio_to_melspec(audio, label, augment=False):
     )
 
     log_mel_spec = librosa.power_to_db(mel_spec, top_db=None)
+    return logmel_to_input(log_mel_spec, label, augment)
+
+
+def logmel_to_input(log_mel_spec, label, augment=False):
+    """SpecAugment, crop/pad, normalise and preprocess a log-mel spectrogram.
+
+    Split out of audio_to_melspec so cached log-mels (stage9_mel_cache) go
+    through exactly the same per-epoch steps as freshly computed ones.
+    """
+    log_mel_spec = np.array(log_mel_spec, dtype=np.float32)  # writable copy
 
     if augment:
         if np.random.rand() < 0.5:
@@ -422,6 +433,33 @@ def build_dataset(
 
     if not paths:
         raise ValueError(f"No audio files found in {root_dir}")
+
+    if feature == 'mel' and MEL_CACHE is not None:
+        hit, built = MEL_CACHE.ensure_cached(paths)
+        print(f"  mel cache [{split_name or os.path.basename(root_dir)}]: "
+              f"{hit} valid, {built} (re)computed -> {MEL_CACHE.dir}")
+
+        def cached_pyfunc(path, label):
+            log_mel = MEL_CACHE.load(path.numpy().decode('utf-8'))
+            return logmel_to_input(log_mel, label, augment=augment)
+
+        def process_cached(path, label):
+            spec, label = tf.py_function(cached_pyfunc, [path, label],
+                                         [tf.float32, tf.int32])
+            spec.set_shape([TARGET_SPEC_HEIGHT, TARGET_SPEC_WIDTH, 3])
+            label.set_shape([])
+            return spec, label
+
+        path_ds = tf.data.Dataset.from_tensor_slices(paths)
+        label_ds = tf.data.Dataset.from_tensor_slices(labels)
+        ds = tf.data.Dataset.zip((path_ds, label_ds))
+        if shuffle:
+            ds = ds.shuffle(buffer_size=len(paths), seed=seed, reshuffle_each_iteration=True)
+        ds = ds.map(process_cached, num_parallel_calls=num_parallel, deterministic=True)
+        ds = ds.batch(batch_size).prefetch(tf.data.AUTOTUNE)
+        if return_paths:
+            return ds, classes, paths
+        return ds, classes
 
     def load_audio_pyfunc(path, label):
         audio, _ = librosa.load(path.numpy().decode('utf-8'),
@@ -733,6 +771,12 @@ def main():
     parser.add_argument('--dropout1', type=float, default=None)
     parser.add_argument('--dropout2', type=float, default=None)
     parser.add_argument('--force_cpu', action='store_true')
+    parser.add_argument('--mel_cache_dir', type=str, default=None,
+                        help='Where to cache log-mel spectrograms (default '
+                             '~/mygardenbird_cache/stage9_mel, outside Dropbox). '
+                             'Validated against each clip at every start.')
+    parser.add_argument('--no_mel_cache', action='store_true',
+                        help='Compute mel spectrograms on the fly every epoch (old behaviour).')
 
     args = parser.parse_args()
 
@@ -791,7 +835,11 @@ def main():
         try:
             # Find first audio file
             import glob
-            audio_files = glob.glob(os.path.join(args.dataset_root, "*.wav"))
+            # Clips normally live in per-species subfolders, so search one
+            # level down too (a top-level-only glob silently found nothing
+            # and left 44.1 kHz datasets resampled to the 16 kHz default).
+            audio_files = (glob.glob(os.path.join(args.dataset_root, "*.wav"))
+                           or sorted(glob.glob(os.path.join(args.dataset_root, "*", "*.wav"))))
             if audio_files:
                 # Detect sample rate using librosa
                 detected_sr = librosa.get_samplerate(audio_files[0])
@@ -811,6 +859,13 @@ def main():
     HOP_LENGTH = TARGET_LENGTH_SAMPLES // 224
     if aug_mode == 'mixup':
         MIXUP_ALPHA = args.mixup
+
+    global MEL_CACHE
+    if args.feature == 'mel' and not args.no_mel_cache:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from stage9_mel_cache import MelCache, DEFAULT_CACHE_ROOT
+        MEL_CACHE = MelCache(SAMPLE_RATE, N_FFT, HOP_LENGTH, N_MELS, TARGET_LENGTH_SAMPLES,
+                             cache_root=os.path.expanduser(args.mel_cache_dir or DEFAULT_CACHE_ROOT))
 
     print("=" * 80)
     print(f"{profile.name.upper()} CNN TRAINING - {args.feature.upper()} Features")

@@ -3,41 +3,35 @@
 Benchmarks on the 44.1 kHz subset of the current dataset release
 ([v2.0](https://doi.org/10.5281/zenodo.24217498)): 15 species, 8,290 clips,
 source-disjoint 80:10:10 MIP split (`metadata44khz/splits_mip_80_10_10.csv`),
-mel spectrogram features at the native 44.1 kHz rate, 829 test clips.
+mel spectrogram features at the native 44.1 kHz rate (CNNs; MynaNet resamples
+to 16 kHz, see below), 829 test clips.
 
 Same protocol as the 16 kHz sweep
 ([`v2_16khz_15species.md`](v2_16khz_15species.md)): 3 seeds (42, 100, 786)
 × 3 augmentations, ImageNet-pretrained, GPU.
 
-**Status:** MobileNetV3-Small, EfficientNet-B0 and ResNet-50 (27 runs)
-and MynaNet 1o + 1q-16mel (18 runs) complete; VGG16 running on CPU (1/9 done).
+**Status:** MynaNet 1o + 1q-16mel (18 runs) complete. The four Stage 9 CNNs
+(36 runs) are being **rerun at true 44.1 kHz** — see the correction below.
 
-## Results
+## Correction (2026-12-06): earlier CNN numbers were not 44.1 kHz
 
-![Accuracy vs params (44.1 kHz)](accuracy_vs_params_44khz.svg)
+An earlier version of this page reported CNN results for this dataset as
+44.1 kHz. They were not: Stage 9's sample-rate auto-detection only looked for
+`*.wav` directly under `--dataset_root`, but the clips live in per-species
+subfolders, so it silently fell back to its 16 kHz default and resampled every
+clip to 16 kHz. Those numbers measured the 44.1 kHz edition's clips at 16 kHz
+processing, not 44.1 kHz features, and have been withdrawn. The detection is
+fixed, and the rerun passes `--sample_rate 44100` explicitly
+(`run_v2fresh_gpu_44khz_true_mainsweep.sh`).
 
-Mean ± std test accuracy over 3 seeds:
+## CNN results (rerun in progress)
 
 | Model | Params | No Aug | SpecAugment | Mixup α=0.2 |
 |---|---:|---:|---:|---:|
-| MobileNetV3-Small | 1.24M | 85.28% ± 0.78% | **89.95% ± 0.60%** | 89.14% ± 0.69% |
-| EfficientNet-B0 | 4.38M | 91.15% ± 1.34% | 92.28% ± 1.11% | **93.33% ± 0.83%** |
-| ResNet-50 | 24.12M | 89.79% ± 0.44% | 89.71% ± 0.35% | **91.76% ± 0.60%** |
-| VGG16 | 14.85M | *running (CPU)* | *pending* | *pending* |
-
-Compared with 16 kHz (best augmentation per model):
-
-| Model | 16 kHz | 44.1 kHz | Δ |
-|---|---:|---:|---:|
-| MobileNetV3-Small | 88.53% (Mixup) | 89.95% (SpecAugment) | +1.42 pp |
-| EfficientNet-B0 | 91.72% (Mixup) | 93.33% (Mixup) | +1.61 pp |
-| ResNet-50 | 90.72% (Mixup) | 91.76% (Mixup) | +1.04 pp |
-
-- All three finished models score higher at 44.1 kHz than at 16 kHz, by
-  1.0–1.6 pp. The two editions differ in clip count (8,290 vs 8,655) and test
-  set (829 vs 866 clips), so this is not a controlled sample-rate ablation.
-- For MobileNetV3-Small, SpecAugment edges out Mixup at 44.1 kHz; at 16 kHz
-  Mixup was best for every model.
+| MobileNetV3-Small | 1.24M | *running* | *pending* | *pending* |
+| EfficientNet-B0 | 4.38M | *pending* | *pending* | *pending* |
+| ResNet-50 | 24.12M | *pending* | *pending* | *pending* |
+| VGG16 | 14.85M | *pending* | *pending* | *pending* |
 
 Per-run results: `../results_v2_44k_<model>_<aug>_seed<N>_linux/`.
 
@@ -52,7 +46,6 @@ INT8 TFLite test accuracy, mean ± std over 3 seeds (42, 100, 786), 829 test cli
 
 - Mixup is best for both variants. The 16-mel variant (sized to fit Cortex-M)
   matches the 64-mel one, within seed noise.
-- Best MynaNet (91.15%) falls between MobileNetV3-Small and EfficientNet-B0.
 - Caveat: `pipeline/Stage9c_mynanet.py` resamples the 44.1 kHz clips to
   16 kHz internally, so the MynaNet numbers are on the 44.1 kHz edition's
   clips and split, not on 44.1 kHz features.
@@ -67,6 +60,7 @@ Reproduce with `run_v2fresh_gpu_44khz_mynanet.sh`.
 ```bash
 python pipeline/Stage9_train_mygardenbird_multifeature.py \
     --model efficientnetb0 --feature mel --mixup 0.2 --seed 42 --use_pretrained \
+    --sample_rate 44100 \
     --splits_csv /Volumes/Evo/MYGARDENBIRD_v2/metadata44khz/splits_mip_80_10_10.csv \
     --dataset_root /Volumes/Evo/MYGARDENBIRD_v2/mygardenbird44khz
 ```
