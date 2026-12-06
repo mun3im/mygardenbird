@@ -28,8 +28,8 @@ fixed, and the rerun passes `--sample_rate 44100` explicitly
 
 | Model | Params | No Aug | SpecAugment | Mixup α=0.2 |
 |---|---:|---:|---:|---:|
-| MobileNetV3-Small | 1.24M | *running* | *pending* | *pending* |
-| EfficientNet-B0 | 4.38M | *pending* | *pending* | *pending* |
+| MobileNetV3-Small | 1.24M | 79.29% ± 0.21% | 84.52% ± 0.79% | **85.08% ± 0.15%** |
+| EfficientNet-B0 | 4.38M | *running* | *pending* | *pending* |
 | ResNet-50 | 24.12M | *pending* | *pending* | *pending* |
 | VGG16 | 14.85M | *pending* | *pending* | *pending* |
 
