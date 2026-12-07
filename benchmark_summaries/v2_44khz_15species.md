@@ -37,6 +37,18 @@ Test accuracy, mean ± std over 3 seeds (42, 100, 786), 829 test clips:
 
 Per-run results: `../results_v2_44k_<model>_<aug>_seed<N>_linux/`.
 
+### Δ accuracy, 44.1 kHz − 16 kHz
+
+Difference in mean test accuracy (percentage points), 44.1 kHz table above
+minus the 16 kHz table in [`v2_16khz_15species.md`](v2_16khz_15species.md):
+
+| Model | No Aug | SpecAugment | Mixup α=0.2 |
+|---|---:|---:|---:|
+| MobileNetV3-Small | −5.89 | −3.47 | −3.45 |
+| EfficientNet-B0 | +0.61 | +0.31 | +2.25 |
+| ResNet-50 | +3.98 | +1.84 | +0.39 |
+| VGG16 | −2.61 | +0.86 | −1.00 |
+
 ## MynaNet (from-scratch, INT8)
 
 INT8 TFLite test accuracy, mean ± std over 3 seeds (42, 100, 786), 829 test clips:
