@@ -22,7 +22,12 @@ figures show a clean example per species instead:
    median frame.
 2. Candidates: no dropout, not clipped, 0.2 ≤ active ≤ 0.85. Top 5 per species
    by contrast were inspected and one chosen by eye ([`picks.csv`](picks.csv)).
-3. The same clip is used for 44.1 kHz, except Collared Kingfisher
+3. Clips whose 16 kHz spectrogram shows a black band on one side (possible
+   heavy filtering) or in the middle (possible splicing) were replaced by
+   another candidate (Coppersmith Barbet, Yellow-vented Bulbul). This check
+   was applied to the 16 kHz figure only; some 44.1 kHz panels show bands
+   outside 0–8 kHz.
+4. The same clip is used for 44.1 kHz, except Collared Kingfisher
    (xc181242 is not in the 44.1 kHz edition; xc295158_10465, its #3 candidate,
    is used).
 
