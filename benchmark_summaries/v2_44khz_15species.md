@@ -1,4 +1,4 @@
-# MyGardenBird v2.0 — 44.1 kHz, 15 species (in progress)
+# MyGardenBird v2.0 — 44.1 kHz, 15 species
 
 Benchmarks on the 44.1 kHz subset of the current dataset release
 ([v2.0](https://doi.org/10.5281/zenodo.24217498)): 15 species, 8,290 clips,
@@ -10,8 +10,8 @@ Same protocol as the 16 kHz sweep
 ([`v2_16khz_15species.md`](v2_16khz_15species.md)): 3 seeds (42, 100, 786)
 × 3 augmentations, ImageNet-pretrained, GPU.
 
-**Status:** MynaNet 1o + 1q-16mel (18 runs) complete. The four Stage 9 CNNs
-(36 runs) are being **rerun at true 44.1 kHz** — see the correction below.
+**Status:** complete — 54/54 runs (4 CNNs × 9 at true 44.1 kHz, plus MynaNet
+1o + 1q-16mel × 9). The CNNs were rerun after the correction below.
 
 ## Correction (2026-12-06): earlier CNN numbers were not 44.1 kHz
 
@@ -24,14 +24,16 @@ processing, not 44.1 kHz features, and have been withdrawn. The detection is
 fixed, and the rerun passes `--sample_rate 44100` explicitly
 (`run_v2fresh_gpu_44khz_true_mainsweep.sh`).
 
-## CNN results (rerun in progress)
+## CNN results (true 44.1 kHz)
+
+Test accuracy, mean ± std over 3 seeds (42, 100, 786), 829 test clips:
 
 | Model | Params | No Aug | SpecAugment | Mixup α=0.2 |
 |---|---:|---:|---:|---:|
 | MobileNetV3-Small | 1.24M | 79.29% ± 0.21% | 84.52% ± 0.79% | **85.08% ± 0.15%** |
 | EfficientNet-B0 | 4.38M | 90.99% ± 0.06% | 91.23% ± 1.78% | **93.97% ± 0.26%** |
 | ResNet-50 | 24.12M | 90.55% ± 1.08% | 89.14% ± 0.97% | **91.11% ± 0.86%** |
-| VGG16 | 14.85M | *running* | *pending* | *pending* |
+| VGG16 | 14.85M | 83.07% ± 0.41% | 85.89% ± 1.35% | **89.99% ± 0.74%** |
 
 Per-run results: `../results_v2_44k_<model>_<aug>_seed<N>_linux/`.
 
