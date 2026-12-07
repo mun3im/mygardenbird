@@ -30,8 +30,8 @@ fixed, and the rerun passes `--sample_rate 44100` explicitly
 |---|---:|---:|---:|---:|
 | MobileNetV3-Small | 1.24M | 79.29% ± 0.21% | 84.52% ± 0.79% | **85.08% ± 0.15%** |
 | EfficientNet-B0 | 4.38M | 90.99% ± 0.06% | 91.23% ± 1.78% | **93.97% ± 0.26%** |
-| ResNet-50 | 24.12M | *running* | *pending* | *pending* |
-| VGG16 | 14.85M | *pending* | *pending* | *pending* |
+| ResNet-50 | 24.12M | 90.55% ± 1.08% | 89.14% ± 0.97% | **91.11% ± 0.86%** |
+| VGG16 | 14.85M | *running* | *pending* | *pending* |
 
 Per-run results: `../results_v2_44k_<model>_<aug>_seed<N>_linux/`.
 
